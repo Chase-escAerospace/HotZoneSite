@@ -1,9 +1,9 @@
 ---
-import Base from '../layouts/Base.astro';
-import DownloadButton from '../components/DownloadButton.astro';
-import { config } from '../config';
+import Base from '../../layouts/Base.astro';
+import DownloadButton from '../../components/DownloadButton.astro';
+import { hotzone } from '../../config';
 const sections = [
-  { id: 'survival', t: 'Zombie survival', d: `Face waves of zombies in ${config.gameName}. Hold your ground and stay alive.`,
+  { id: 'survival', t: 'Zombie survival', d: `Face waves of zombies in ${hotzone.name}. Hold your ground and stay alive.`,
     imgs: [{ src: '/images/zombie-lineup.webp', alt: 'Five zombie types, from basic walkers to a large boss', w: 1000, h: 401 }] },
   { id: 'base', t: 'Base building', d: 'Place walls, turrets and traps to defend your base core against the horde, and upgrade them over time.',
     imgs: [
@@ -18,10 +18,17 @@ const sections = [
     shot: { src: '/images/shot-battle-pass.webp', alt: 'Battle pass reward track with free and premium rewards' } },
 ];
 ---
-<Base title="Game">
-  <h1>The game</h1>
-  {config.bannerImage && <img class="banner" src={config.bannerImage} alt={config.heroImageAlt} width="1600" height="900" fetchpriority="high" />}
-  <p class="lead">An overview of {config.gameName}.</p>
+<Base title="Home" theme="hotzone" siteTitle={hotzone.name} ogImage={hotzone.ogImage} description={`${hotzone.name}: ${hotzone.tagline}`}>
+  <section class="hero">
+    <div>
+      <p class="kicker">Swell Game Studios presents</p>
+      <h1>HOTZONE<span>: LAST STAND</span></h1>
+      <p class="lead">{hotzone.tagline} A mobile zombie-survival game.</p>
+      <p><DownloadButton game={hotzone} /> <a class="btn ghost" href="/hotzone/changelog/">What's new</a></p>
+    </div>
+    <img src={hotzone.heroImage} alt={hotzone.heroImageAlt} width="640" height="1422" fetchpriority="high" class="hero-img" />
+  </section>
+
   {sections.map((s) => (
     <section aria-labelledby={s.id} class="split">
       <div>
@@ -34,9 +41,20 @@ const sections = [
       {s.shot && <img class="phone" src={s.shot.src} alt={s.shot.alt} width="540" height="1170" loading="lazy" decoding="async" />}
     </section>
   ))}
+
   <section aria-labelledby="map">
     <h2 id="map">The map</h2>
     <img class="banner" style="max-width:640px;margin-inline:auto" src="/images/map.webp" alt="Top-down overview map showing roads, buildings, a river and open ground" width="1200" height="1200" loading="lazy" decoding="async" />
   </section>
-  <p><DownloadButton /></p>
+
+  <section aria-labelledby="gallery">
+    <h2 id="gallery">Screenshots</h2>
+    <div class="gallery">{hotzone.screenshots.map((s) => <img src={s.src} alt={s.alt} width="540" height="1170" loading="lazy" decoding="async" />)}</div>
+  </section>
+
+  <section>
+    <h2>Get the game</h2>
+    <p><DownloadButton game={hotzone} /></p>
+    <p class="fine">Need help? <a href="/support/?game=hotzone">HOTZONE support</a> · <a href="/privacy/#hotzone">Privacy</a></p>
+  </section>
 </Base>

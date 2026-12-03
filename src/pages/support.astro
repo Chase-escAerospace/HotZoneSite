@@ -1,29 +1,58 @@
 ---
 import Base from '../layouts/Base.astro';
 import ContactForm from '../components/ContactForm.astro';
-import { config } from '../config';
+import { studio, farkle, hotzone } from '../config';
 const faqs = [
-  { q: 'Where can I download the game?', a: config.appStoreUrl ? 'Use the App Store button on the home page.' : 'The App Store listing is coming soon.' },
-  { q: 'How do I report a bug?', a: 'Use the Feedback page and describe what happened, your device and iOS version.' },
-  { q: 'How do I contact support?', a: config.supportEmail ? 'Email us using the address below or use the form.' : 'Use the support form below once it is connected.' },
+  {
+    game: farkle, items: [
+      { q: 'How do I play online or with a friend?', a: 'Choose Online or Play with friends on the Play screen. The first time, the Game asks you to sign in with Apple so your account works on any device. For a friend, create a private room and send them the code (or use Share invite); they enter it under Play with friends.' },
+      { q: 'Will I keep my progress on a new phone?', a: 'Yes, once you have signed in with Apple. Sign in with the same Apple ID on the new phone and your level, coins, gems and collection come with you. Progress made on a phone before it was ever signed in stays with that phone\'s guest account.' },
+      { q: 'What are Double, Second Chance and the Bank Heist?', a: 'They are the three powers in Ultimate mode. Double makes your next keep count twice. Second Chance lets you reroll once after a Farkle. When your opponent banks with exactly one die left, you can attempt a Bank Heist: roll that die, and a 1 or 5 steals the bank, while a miss costs you the same amount. Second Chance and the Heist each give you 5 seconds to decide.' },
+      { q: 'Someone has an offensive name. What can I do?', a: 'Tap their name in a match or on Ranks and choose Report name. Names reported by several players are hidden until we review them.' },
+      { q: 'How do I delete my account?', a: 'Profile → Settings → Delete account. It is permanent: your progress and collection cannot be restored.' },
+    ],
+  },
+  {
+    game: hotzone, items: [
+      { q: 'How do I report a bug?', a: 'Use Send Feedback in the Game, or the Feedback page here, and describe what happened with your device and iOS version.' },
+      { q: 'How do I delete my account?', a: 'Settings → Delete Account in the Game. Purchases cannot be restored after deletion.' },
+    ],
+  },
 ];
 ---
 <Base title="Support">
   <h1>Support</h1>
-  <section aria-labelledby="faq">
-    <h2 id="faq">FAQ</h2>
-    {faqs.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
-    <p class="notice info">More FAQ entries (purchases, restoring progress, etc.) should be added after the studio confirms the answers.</p>
-  </section>
+  <p class="lead">Pick your game for common questions, or contact us below.</p>
+  <p class="jump"><a class="pill-link" href="#farkle-faq">Farkle Ultimate</a> <a class="pill-link" href="#hotzone-faq">HOTZONE: LAST STAND</a></p>
+
+  {faqs.map((g) => (
+    <section aria-labelledby={`${g.game.slug}-faq`} class={`faq theme-${g.game.theme}-accent`}>
+      <h2 id={`${g.game.slug}-faq`}><img class="app-icon small" src={g.game.icon} alt="" width="32" height="32" />{g.game.name}</h2>
+      {g.items.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}
+    </section>
+  ))}
+
   <section aria-labelledby="contact">
     <h2 id="contact">Contact support</h2>
-    {config.supportEmail
-      ? <p>Email: <a href={`mailto:${config.supportEmail}`}>{config.supportEmail}</a></p>
+    {studio.supportEmail
+      ? <p>Email: <a href={`mailto:${studio.supportEmail}`}>{studio.supportEmail}</a>. Tell us which game, your player name and what happened.</p>
       : <p class="notice">Support email not configured yet.</p>}
-    <ContactForm kind="support" endpoint={config.supportFormEndpoint} envVar="PUBLIC_SUPPORT_FORM_ENDPOINT">
+    <ContactForm kind="support" endpoint={studio.supportFormEndpoint} envVar="PUBLIC_SUPPORT_FORM_ENDPOINT">
+      <label>Game
+        <select name="game" id="support-game" required>
+          <option value="farkle">Farkle Ultimate</option>
+          <option value="hotzone">HOTZONE: LAST STAND</option>
+        </select>
+      </label>
       <label>Your name <input name="name" autocomplete="name" required /></label>
       <label>Email <input name="email" type="email" autocomplete="email" required /></label>
       <label>How can we help? <textarea name="message" rows="6" required></textarea></label>
     </ContactForm>
   </section>
+  <script>
+    // /support/?game=farkle preselects the game (links from each game's page).
+    const game = new URLSearchParams(location.search).get('game');
+    const select = document.getElementById('support-game') as HTMLSelectElement | null;
+    if (select && game && [...select.options].some((o) => o.value === game)) select.value = game;
+  </script>
 </Base>

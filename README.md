@@ -1,7 +1,9 @@
-# HOTZONE: LAST STAND — Studio Website
+# Swell Game Studios — Studio Website
 
-Static [Astro](https://astro.build) + TypeScript site for the game, intended for AWS Amplify Hosting.
-Pages: Home, Game, Support, Feedback, Privacy (draft).
+Static [Astro](https://astro.build) + TypeScript site for the studio and its games (Farkle Ultimate, HOTZONE: LAST STAND), hosted on AWS Amplify.
+Pages: Studio home (`/`), `/farkle/`, `/hotzone/` (+ `/hotzone/changelog/`), Support, Feedback, Privacy (one studio policy with a section per game). Old addresses `/game/` and `/changelog/` redirect to HOTZONE.
+
+Each game has a theme (`theme-farkle`, `theme-hotzone`) set on its pages; the studio header and footer stay the same everywhere. Game details live in `src/config.ts` (`studio`, `farkle`, `hotzone`).
 
 ## 1. Run and edit locally
 
@@ -17,8 +19,8 @@ npm run preview  # serve dist/ locally
 
 ## 2. Where to update content and assets
 
-- **`src/config.ts`** — the one file for studio name, App Store URL, support email, social links, hero image and screenshots.
-  - `appStoreUrl` empty → pages show "App Store: Coming soon" instead of a button.
+- **`src/config.ts`** — studio name, support email and social links (`studio`), and per game: name, App Store URL, icon, card art and screenshots (`farkle`, `hotzone`).
+  - A game's `appStoreUrl` empty → its pages show "App Store: Coming soon" instead of a button.
   - `supportEmail` empty → shows "not configured".
   - `socials` empty → no social links.
 - **Images:** put files in `public/images/` and reference them in `src/config.ts` (e.g. `screenshots: [{ src: '/images/shot1.jpg', alt: '…' }]`).

@@ -1,12 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
 import ContactForm from '../components/ContactForm.astro';
-import { config } from '../config';
+import { studio } from '../config';
 ---
 <Base title="Feedback">
   <h1>Feedback</h1>
   <p>Found a bug or have an idea? Tell us.</p>
-  <ContactForm kind="feedback" endpoint={config.feedbackFormEndpoint} envVar="PUBLIC_FEEDBACK_FORM_ENDPOINT">
+  <ContactForm kind="feedback" endpoint={studio.feedbackFormEndpoint} envVar="PUBLIC_FEEDBACK_FORM_ENDPOINT">
+    <label>Game
+      <select name="game" required>
+        <option value="farkle">Farkle Ultimate</option>
+        <option value="hotzone">HOTZONE: LAST STAND</option>
+      </select>
+    </label>
     <label>Type
       <select name="type" required>
         <option value="bug">Bug report</option>

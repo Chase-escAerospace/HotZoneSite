@@ -1,43 +1,41 @@
 ---
 import Base from '../layouts/Base.astro';
-import DownloadButton from '../components/DownloadButton.astro';
-import { config } from '../config';
-const features = [
-  { t: 'Zombie survival', d: 'Fight to stay alive against the undead.' },
-  { t: 'Base building', d: 'Build up your base to defend your ground.' },
-  { t: 'Equipment progression', d: 'Upgrade your gear as you advance.' },
-  { t: 'Battle pass rewards', d: 'Earn rewards as you progress.' },
-];
+import { studio, games } from '../config';
 ---
-<Base title="Home">
-  <section class="hero">
-    <div>
-      <p class="kicker">{config.studioName} presents</p>
-      <h1>{config.gameName}</h1>
-      <p class="lead">{config.tagline} A mobile zombie-survival game.</p>
-      <p><DownloadButton /> <a class="btn" style="background:transparent;color:var(--cream);border:2px solid var(--cream)" href="/game/">Explore the game</a></p>
+<Base title="Home" description={`${studio.shortName}: ${studio.tagline} Makers of Farkle Ultimate and HOTZONE: LAST STAND.`}>
+  <section class="studio-hero">
+    <p class="kicker">Independent studio</p>
+    <h1>{studio.shortName}</h1>
+    <p class="lead">{studio.tagline}</p>
+  </section>
+
+  <section aria-labelledby="games">
+    <h2 id="games">Our games</h2>
+    <div class="game-grid">
+      {games.map((g) => (
+        <article class={`game-card theme-${g.theme}`}>
+          <a class="game-art" href={`/${g.slug}/`} tabindex="-1" aria-hidden="true">
+            <img src={g.cardImage} alt="" width="800" height="450" loading="lazy" decoding="async" />
+          </a>
+          <div class="game-body">
+            <div class="game-title">
+              <img class="app-icon" src={g.icon} alt="" width="56" height="56" />
+              <div>
+                <h3><a href={`/${g.slug}/`}>{g.name}</a></h3>
+                <p class="genre">{g.genre}</p>
+              </div>
+            </div>
+            <p>{g.blurb}</p>
+            <p class="card-actions">{g.appStoreUrl ? <a class="btn" href={g.appStoreUrl} rel="noopener noreferrer">App Store</a> : <span class="pill">{g.status}</span>} <a class="more" href={`/${g.slug}/`}>See the game &rarr;</a></p>
+          </div>
+        </article>
+      ))}
     </div>
-    {config.heroImage
-      ? <img src={config.heroImage} alt={config.heroImageAlt} width="640" height="1422" fetchpriority="high" class="hero-img" />
-      : <div class="art" role="img" aria-label="Placeholder for key art">Key art placeholder<br />Add approved artwork in src/config.ts</div>}
   </section>
 
-  <section aria-labelledby="features">
-    <h2 id="features">Gameplay features</h2>
-    <div class="cards">
-      {features.map((f) => <div class="card"><h3>{f.t}</h3><p>{f.d}</p></div>)}
-    </div>
-  </section>
-
-  <section aria-labelledby="gallery">
-    <h2 id="gallery">Screenshots</h2>
-    {config.screenshots.length
-      ? <div class="gallery">{config.screenshots.map((s) => <img src={s.src} alt={s.alt} width="540" height="1170" loading="lazy" decoding="async" />)}</div>
-      : <div class="gallery">{[1, 2, 3, 4].map((n) => <div class="shot" role="img" aria-label={`Screenshot placeholder ${n}`}>Screenshot {n}<br />placeholder</div>)}</div>}
-  </section>
-
-  <section>
-    <h2>Get the game</h2>
-    <p><DownloadButton /></p>
+  <section aria-labelledby="about" class="about">
+    <h2 id="about">About the studio</h2>
+    <p>{studio.about}</p>
+    <p>Questions, bugs or ideas? <a href="/support/">Get support</a> or <a href="/feedback/">send feedback</a>.</p>
   </section>
 </Base>

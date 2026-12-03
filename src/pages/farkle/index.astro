@@ -1,0 +1,70 @@
+---
+import Base from '../../layouts/Base.astro';
+import DownloadButton from '../../components/DownloadButton.astro';
+import { farkle } from '../../config';
+const modes = [
+  { t: 'Classic', d: 'The game you know. First to 10,000 points; open with a 500-point bank.' },
+  { t: 'Ultimate', d: 'Classic plus three powers: Double your next keep, take a Second Chance after a Farkle, and the Bank Heist: when your opponent banks with one die left, risk your own points to steal it.' },
+  { t: 'Blitz', d: 'First to 5,000 with ten seconds a move. Hot dice multiply your next keeps: ×1.5, then ×2.' },
+];
+const features = [
+  { t: 'Solo, online or with a friend', d: 'Play the computer any time, find an opponent online, or open a private room and share the code with a friend.' },
+  { t: 'Real dice, real table', d: 'Tap the dish to throw. Dice tumble, land and settle in a felt dish, and a Farkle hits the table.' },
+  { t: 'Collect your look', d: 'Unlock dice, dish and table finishes as you level up, or pick them up early with coins. Earn icons and rings with achievements.' },
+  { t: 'Weekly ranks', d: 'Online wins put you in a weekly group. Finish near the top for gems.' },
+  { t: 'Quick chat', d: 'Send a sticker mid-match: preset reactions only, no typed messages.' },
+  { t: 'Secrets', d: 'Some achievements are hidden. The dice on the home screen are worth playing with.' },
+];
+---
+<Base title="Home" theme="farkle" siteTitle={farkle.name} ogImage={farkle.ogImage} description={`${farkle.name}: ${farkle.tagline} Classic, Ultimate and Blitz dice games for iPhone.`}>
+  <section class="hero">
+    <div>
+      <img class="app-icon big" src={farkle.icon} alt={`${farkle.name} app icon`} width="96" height="96" />
+      <p class="kicker">Swell Game Studios presents</p>
+      <h1>Farkle <span>Ultimate</span></h1>
+      <p class="lead">{farkle.tagline} Roll six dice, keep what scores, and push your luck: bank now, or roll again and risk a Farkle.</p>
+      <p><DownloadButton game={farkle} /></p>
+    </div>
+    <img class="phone hero-phone" src={farkle.screenshots[0].src} alt={farkle.screenshots[0].alt} width="540" height="1168" fetchpriority="high" />
+  </section>
+
+  <section aria-labelledby="modes">
+    <h2 id="modes">Three ways to play</h2>
+    <div class="cards">
+      {modes.map((m) => <div class="card"><h3>{m.t}</h3><p>{m.d}</p></div>)}
+    </div>
+  </section>
+
+  <section aria-labelledby="features">
+    <h2 id="features">What's in the game</h2>
+    <div class="cards three">
+      {features.map((f) => <div class="card"><h3>{f.t}</h3><p>{f.d}</p></div>)}
+    </div>
+  </section>
+
+  <section aria-labelledby="gallery">
+    <h2 id="gallery">Screenshots</h2>
+    <div class="gallery">
+      {farkle.screenshots.map((s) => <img src={s.src} alt={s.alt} width={s.w ?? 540} height={s.h ?? 1168} loading="lazy" decoding="async" />)}
+    </div>
+  </section>
+
+  <section aria-labelledby="rules">
+    <h2 id="rules">Scoring at a glance</h2>
+    <div class="score-table" role="table" aria-label="Farkle scoring">
+      {[
+        ['Single 1', '100'], ['Single 5', '50'], ['Three 1s', '1,000'], ['Three of a kind (2–6)', '100 × the number'],
+        ['Four of a kind', '1,000'], ['Five of a kind', '2,000'], ['Six of a kind', '3,000'],
+        ['Straight 1–6', '1,500'], ['Three pairs', '1,500'], ['Four of a kind + a pair', '1,500'], ['Two triples', '2,500'],
+        ['Six 1s in one roll', 'You win on the spot'],
+      ].map(([k, v]) => <div role="row"><span role="cell">{k}</span><span role="cell">{v}</span></div>)}
+    </div>
+    <p class="fine">Keep at least one scoring die every roll. Score with all six and you have hot dice: roll all six again. Roll nothing that scores and it's a Farkle: the turn's points are gone.</p>
+  </section>
+
+  <section>
+    <h2>Get the game</h2>
+    <p><DownloadButton game={farkle} /></p>
+    <p class="fine">Need help? <a href="/support/?game=farkle">Farkle support</a> · <a href="/privacy/#farkle">Privacy</a></p>
+  </section>
+</Base>

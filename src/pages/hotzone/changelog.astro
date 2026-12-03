@@ -1,7 +1,7 @@
 ---
-import Base from '../layouts/Base.astro';
-import DownloadButton from '../components/DownloadButton.astro';
-import { config } from '../config';
+import Base from '../../layouts/Base.astro';
+import DownloadButton from '../../components/DownloadButton.astro';
+import { hotzone } from '../../config';
 const whatsNew = [
   'NEW Skill Tree: earn perk points as you prestige and build your own loadout of permanent perks.',
   'NEW Districts: push into tougher parts of the city for bigger rewards.',
@@ -67,7 +67,7 @@ const fixes = [
   'Fixed the Retry button when a connection fails.',
 ];
 ---
-<Base title="Changelog" description={`${config.gameName} 1.1 dev update: the Skill Tree Update.`}>
+<Base title="Changelog" theme="hotzone" siteTitle={hotzone.name} ogImage={hotzone.ogImage} description={`${hotzone.name} 1.1 dev update: the Skill Tree Update.`}>
   <p class="kicker">Dev update</p>
   <h1>Changelog</h1>
 
@@ -102,5 +102,5 @@ const fixes = [
     </section>
   </article>
 
-  <p><DownloadButton /></p>
+  <p><DownloadButton game={hotzone} /></p>
 </Base>

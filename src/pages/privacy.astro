@@ -1,80 +1,91 @@
 ---
 import Base from '../layouts/Base.astro';
-import { config } from '../config';
-const email = config.supportEmail || 'support@swellgamestudios.com';
+import { studio } from '../config';
+const email = studio.supportEmail || 'support@swellgamestudios.com';
 ---
-<Base title="Privacy Policy" description={`Privacy policy for ${config.gameName}.`}>
+<Base title="Privacy Policy" description={`Privacy policy for ${studio.name} games: Farkle Ultimate and HOTZONE: LAST STAND.`}>
   <h1>Privacy Policy</h1>
-  <p><em>Effective November 9, 2026.</em></p>
-  <p>This policy explains what {config.studioName} ("we", "us") collects when you play {config.gameName} (the "Game") on iPhone or use this website, why we collect it, and the choices you have. Questions: <a href={`mailto:${email}`}>{email}</a>.</p>
+  <p><em>Effective December 2, 2026. Replaces the policy of November 9, 2026.</em></p>
+  <p>This policy explains what {studio.name} ("we", "us") collects when you play our iPhone games, <a href="#farkle">Farkle Ultimate</a> and <a href="#hotzone">HOTZONE: LAST STAND</a> (each a "Game"), or use this website; why we collect it; and the choices you have. The first part applies to both Games. Each Game then has its own section for what is specific to it. Questions: <a href={`mailto:${email}`}>{email}</a>.</p>
 
-  <section>
-    <h2>What we collect</h2>
+  <nav class="toc" aria-label="On this page">
     <ul>
-      <li><strong>Account identifiers.</strong> The Game signs you in automatically with an anonymous player ID, or with Apple Game Center if you are signed in to it. We receive a player ID, not your Apple ID email or password.</li>
-      <li><strong>Player name.</strong> The name you choose is shown publicly on in-game leaderboards.</li>
-      <li><strong>Game progress.</strong> Level, currencies, items, base layout, quests, battle pass progress, scores and similar game state, stored on our game servers so it survives reinstalls and devices.</li>
-      <li><strong>Purchases.</strong> When you buy something, Apple processes the payment. We receive the signed transaction (product, transaction ID, date) to grant the item and handle refunds. We never see your payment card details.</li>
-      <li><strong>Feedback.</strong> If you use Send Feedback in the Game, we store your message with its category, the app version and device details (model, operating system, memory and screen size) to help fix bugs. Messages sent through this website's forms include whatever you type, such as an optional email address.</li>
-      <li><strong>Gameplay analytics (optional).</strong> Events such as screens viewed, runs played and purchases made, linked to a random analytics ID. You can turn this off at any time in Settings &rarr; Privacy. In the EU, EEA, UK and Switzerland it is off unless you agree.</li>
-      <li><strong>Advertising data.</strong> The Game shows ads through Unity LevelPlay and its ad network partners. They may collect device information, IP address, ad interactions and, only if you allow tracking when iOS asks, your device advertising identifier (IDFA). See "Advertising" below.</li>
-      <li><strong>Technical data.</strong> Our service providers receive standard connection data such as IP address and request times when the Game or website talks to their servers.</li>
+      <li><a href="#both">Both Games</a></li>
+      <li><a href="#farkle">Farkle Ultimate</a></li>
+      <li><a href="#hotzone">HOTZONE: LAST STAND</a></li>
+      <li><a href="#rights">Your rights, children, security and changes</a></li>
     </ul>
-  </section>
+  </nav>
 
-  <section>
-    <h2>How we use it</h2>
+  <section aria-labelledby="both">
+    <h2 id="both">Both Games</h2>
+    <h3>What we collect</h3>
     <ul>
-      <li>To run the Game: save progress, deliver purchases, run leaderboards and events, and prevent cheating, fraud and refund abuse.</li>
+      <li><strong>Account identifiers.</strong> Each Game gives you a player ID so your progress can be saved on our game servers. We never receive your Apple ID password or payment card details.</li>
+      <li><strong>Game progress.</strong> Levels, currencies, unlocked items, achievements, scores and similar game state, so they survive reinstalls and new devices.</li>
+      <li><strong>Advertising data.</strong> The Games show ads through Unity LevelPlay and its ad network partners. They may collect device information, IP address and ad interactions, and, only if you allow tracking when iOS asks, your device advertising identifier (IDFA).</li>
+      <li><strong>Support and feedback.</strong> Messages you send us by email or through this website's forms, including anything you type, such as an optional email address.</li>
+      <li><strong>Technical data.</strong> Our service providers receive standard connection data such as IP address and request times when a Game or this website talks to their servers.</li>
+    </ul>
+    <h3>How we use it</h3>
+    <ul>
+      <li>To run the Games: save progress, run matches, rankings and events, deliver purchases, and prevent cheating and abuse.</li>
       <li>To answer support requests and fix bugs.</li>
-      <li>To understand how the Game is played and improve it (analytics, if enabled).</li>
-      <li>To show ads, and personalised ads only where you have allowed them.</li>
+      <li>To show ads, personalised only where you have allowed it.</li>
     </ul>
-    <p>We do not sell your personal information for money. Some ad partners' use of data may count as "selling" or "sharing" under California law; you can opt out as described below.</p>
-  </section>
-
-  <section>
-    <h2>Service providers</h2>
+    <p>We do not sell your personal information for money. Some ad partners' use of data may count as "selling" or "sharing" under California law; see each Game's section for your choices.</p>
+    <h3>Service providers</h3>
     <ul>
-      <li><strong>Unity Gaming Services</strong> (Unity Technologies): sign-in, cloud saves, server logic, leaderboards and analytics.</li>
+      <li><strong>Unity Gaming Services</strong> (Unity Technologies): sign-in, cloud saves, server logic and rankings (and analytics in HOTZONE, if enabled).</li>
       <li><strong>Unity LevelPlay</strong> and its mediated ad networks: advertising.</li>
-      <li><strong>Apple</strong>: App Store payments, refunds and Game Center.</li>
+      <li><strong>Apple</strong>: Sign in with Apple, Game Center, App Store payments and refunds.</li>
       <li><strong>Amazon Web Services</strong> (AWS Amplify): hosting this website.</li>
     </ul>
     <p>These providers process data under their own privacy policies and may store it outside your country.</p>
+    <h3>Tracking</h3>
+    <p>iOS asks before either Game can use your advertising identifier. You can change your answer any time in iOS Settings &rarr; Privacy &amp; Security &rarr; Tracking.</p>
   </section>
 
-  <section>
-    <h2>Advertising and your choices</h2>
+  <section aria-labelledby="farkle" class="policy-game theme-farkle-accent">
+    <h2 id="farkle">Farkle Ultimate</h2>
     <ul>
-      <li><strong>Tracking:</strong> iOS asks before any app can use your advertising identifier. You can change this any time in iOS Settings &rarr; Privacy &amp; Security &rarr; Tracking.</li>
-      <li><strong>EU, EEA, UK, Switzerland:</strong> the Game asks for your consent before personalised ads; you can change it in Settings &rarr; Privacy.</li>
-      <li><strong>Do Not Sell or Share (US):</strong> available to everyone in Settings &rarr; Privacy.</li>
+      <li><strong>Sign-in.</strong> The Game first saves your progress under an anonymous player ID. When you play online or with friends, you sign in with Apple. We request no name or email from Apple; we receive only an identifier that links your Apple ID to your player account.</li>
+      <li><strong>Player name.</strong> You start with a name like Player#12345 and can choose your own. Your name, icon and ring are shown to the players you play against, in private rooms, and on weekly rankings. Chosen names are checked against a list of blocked words on our servers.</li>
+      <li><strong>Name reports.</strong> You can report another player's name. We store who reported which name and when. A name reported by several different players is hidden (shown as its Player# ID) until we review it.</li>
+      <li><strong>Matches.</strong> For online and private-room matches we store the match: both players' IDs and names, each move and dice roll, and the result, to run the match, settle disconnects and timeouts, and prevent cheating.</li>
+      <li><strong>Quick chat.</strong> Players can send preset stickers during a match. There is no typed chat. Stickers are passed to the other player and not kept.</li>
+      <li><strong>Private rooms.</strong> A room has a short code you can share. Anyone with the code can join while the room is open.</li>
+      <li><strong>Weekly ranks.</strong> Online wins place you in a weekly group whose members see your name, icon and wins.</li>
+      <li><strong>Purchases and analytics.</strong> Farkle Ultimate currently has no purchases with real money and sends no gameplay analytics. Coins and gems are earned in the Game.</li>
+      <li><strong>Deleting your account.</strong> In the Game: <strong>Profile &rarr; Settings &rarr; Delete account</strong>. This permanently erases your progress and collection from our game servers, removes you from weekly rankings, and deletes your sign-in account. Records of finished matches you played and name reports may be kept for a limited time for fair play and moderation. You can also email us to ask for deletion.</li>
     </ul>
   </section>
 
-  <section>
-    <h2>Retention and deletion</h2>
-    <p>We keep your game data while your account exists. You can delete your account in the Game: <strong>Settings &rarr; Delete Account</strong>. This immediately and permanently erases your saved progress from our game servers and deletes your sign-in account; your leaderboard entries are removed within 30 days. Purchases cannot be restored after deletion. Purchase and refund records may be kept for a limited time where needed for fraud prevention, accounting or legal obligations. Feedback messages are kept until they are resolved and no longer needed. You can also ask us to delete or export your data by emailing <a href={`mailto:${email}`}>{email}</a> with your player name.</p>
+  <section aria-labelledby="hotzone" class="policy-game theme-hotzone-accent">
+    <h2 id="hotzone">HOTZONE: LAST STAND</h2>
+    <ul>
+      <li><strong>Sign-in.</strong> The Game signs you in automatically with an anonymous player ID, or with Apple Game Center if you are signed in to it. We receive a player ID, not your Apple ID email or password.</li>
+      <li><strong>Player name.</strong> The name you choose is shown publicly on in-game leaderboards.</li>
+      <li><strong>Game progress.</strong> Also includes base layout, quests and battle pass progress.</li>
+      <li><strong>Purchases.</strong> When you buy something, Apple processes the payment. We receive the signed transaction (product, transaction ID, date) to grant the item and handle refunds.</li>
+      <li><strong>In-game feedback.</strong> If you use Send Feedback in the Game, we store your message with its category, the app version and device details (model, operating system, memory and screen size) to help fix bugs.</li>
+      <li><strong>Gameplay analytics (optional).</strong> Events such as screens viewed, runs played and purchases made, linked to a random analytics ID. You can turn this off at any time in Settings &rarr; Privacy. In the EU, EEA, UK and Switzerland it is off unless you agree.</li>
+      <li><strong>Ad choices.</strong> In the EU, EEA, UK and Switzerland the Game asks for your consent before personalised ads; you can change it in Settings &rarr; Privacy. Do Not Sell or Share (US) is available to everyone in Settings &rarr; Privacy.</li>
+      <li><strong>Deleting your account.</strong> In the Game: <strong>Settings &rarr; Delete Account</strong>. This immediately and permanently erases your saved progress from our game servers and deletes your sign-in account; your leaderboard entries are removed within 30 days. Purchases cannot be restored after deletion. Purchase and refund records may be kept for a limited time where needed for fraud prevention, accounting or legal obligations. Feedback messages are kept until they are resolved and no longer needed.</li>
+    </ul>
   </section>
 
-  <section>
-    <h2>Your rights</h2>
+  <section aria-labelledby="rights">
+    <h2 id="rights">Your rights, children, security and changes</h2>
+    <h3>Retention</h3>
+    <p>We keep your game data while your account exists, and as described in each Game's section after you delete it. You can ask us to delete or export your data by emailing <a href={`mailto:${email}`}>{email}</a> with the Game and your player name.</p>
+    <h3>Your rights</h3>
     <p>Depending on where you live, you may have the right to access, correct, delete or receive a copy of your personal data, to object to or restrict processing, and to withdraw consent. Contact us at the email above. You may also complain to your local data protection authority.</p>
-  </section>
-
-  <section>
-    <h2>Children</h2>
-    <p>The Game is not directed to children under 13 (or the minimum age in your country), and we do not knowingly collect their personal information. If you believe a child has provided us data, contact us and we will delete it.</p>
-  </section>
-
-  <section>
-    <h2>Security</h2>
-    <p>Data is sent over encrypted connections and stored with our service providers. Purchases are verified with Apple's signed receipts on our servers. No system is perfectly secure, but we work to protect your data.</p>
-  </section>
-
-  <section>
-    <h2>Changes</h2>
-    <p>We will post any changes on this page and update the effective date. Significant changes will also be announced in the Game.</p>
+    <h3>Children</h3>
+    <p>The Games are not directed to children under 13 (or the minimum age in your country), and we do not knowingly collect their personal information. If you believe a child has provided us data, contact us and we will delete it.</p>
+    <h3>Security</h3>
+    <p>Data is sent over encrypted connections and stored with our service providers. Game results and rewards are decided on our servers, and purchases are verified with Apple's signed receipts. No system is perfectly secure, but we work to protect your data.</p>
+    <h3>Changes</h3>
+    <p>We will post any changes on this page and update the effective date. Significant changes will also be announced in the Games.</p>
   </section>
 </Base>

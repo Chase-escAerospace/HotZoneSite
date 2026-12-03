@@ -1,10 +1,17 @@
 ---
 import '../styles/global.css';
-import { config, nav } from '../config';
-interface Props { title: string; description?: string }
-const { title, description = `${config.gameName} — ${config.tagline}` } = Astro.props;
+import { studio, nav } from '../config';
+interface Props {
+  title: string;
+  description?: string;
+  theme?: 'studio' | 'hotzone' | 'farkle';
+  ogImage?: string;
+  siteTitle?: string; // the name after the page title (a game's pages use the game's name)
+}
+const { title, description = `${studio.shortName}: ${studio.tagline}`, theme = 'studio', ogImage = studio.ogImage, siteTitle = studio.shortName } = Astro.props;
 const path = Astro.url.pathname;
 const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+const fullTitle = title === 'Home' ? siteTitle : `${title} | ${siteTitle}`;
 ---
 <!doctype html>
 <html lang="en">
@@ -12,20 +19,20 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#1e2022" />
+    <meta name="theme-color" content={theme === 'farkle' ? '#103d30' : theme === 'hotzone' ? '#1e2022' : '#111316'} />
     <link rel="icon" type="image/png" href="/favicon.png" />
-    <meta property="og:title" content={config.gameName} />
+    <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
     <meta property="og:type" content="website" />
-    {config.ogImage && <meta property="og:image" content={config.siteUrl ? new URL(config.ogImage, config.siteUrl).href : config.ogImage} />}
+    {ogImage && <meta property="og:image" content={new URL(ogImage, studio.siteUrl).href} />}
     <meta name="twitter:card" content="summary_large_image" />
-    <title>{title === 'Home' ? config.gameName : `${title} | ${config.gameName}`}</title>
+    <title>{fullTitle}</title>
   </head>
-  <body>
+  <body class={`theme-${theme}`}>
     <a class="skip" href="#main">Skip to content</a>
     <header class="site">
       <div class="wrap">
-        <a class="brand" href="/">HOTZONE<span>: LAST STAND</span></a>
+        <a class="brand" href="/">{studio.shortName}</a>
         <nav aria-label="Main">
           <ul>
             {nav.map((n) => (
@@ -37,13 +44,22 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
     </header>
     <main id="main" class="wrap"><slot /></main>
     <footer class="site">
-      <div class="wrap">
+      <div class="wrap footer-grid">
+        <div>
+          {studio.logo && <img class="studio-logo" src={studio.logo} alt={studio.name} width="800" height="437" loading="lazy" />}
+          <p>&copy; {new Date().getFullYear()} {studio.name}.</p>
+        </div>
         <ul>
-          {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
-          {config.socials.map((s) => <li><a href={s.url} rel="noopener noreferrer" target="_blank">{s.label}</a></li>)}
+          <li><a href="/farkle/">Farkle Ultimate</a></li>
+          <li><a href="/hotzone/">HOTZONE: LAST STAND</a></li>
+          <li><a href="/hotzone/changelog/">HOTZONE changelog</a></li>
         </ul>
-        {config.studioLogo && <img class="studio-logo" src={config.studioLogo} alt={config.studioName} width="800" height="437" loading="lazy" />}
-        <p>&copy; {new Date().getFullYear()} {config.studioName}. {config.gameName} is a mobile game.</p>
+        <ul>
+          <li><a href="/support/">Support</a></li>
+          <li><a href="/feedback/">Feedback</a></li>
+          <li><a href="/privacy/">Privacy</a></li>
+          {studio.socials.map((s) => <li><a href={s.url} rel="noopener noreferrer" target="_blank">{s.label}</a></li>)}
+        </ul>
       </div>
     </footer>
   </body>
