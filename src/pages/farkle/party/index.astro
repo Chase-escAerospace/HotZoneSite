@@ -1,0 +1,53 @@
+---
+// Party invites (https://swellgamestudios.com/farkle/party/#CODE). With the game installed, iOS opens the
+// game straight into the room (Universal Link, /.well-known/apple-app-site-association); without it, this
+// page shows the code and the App Store button.
+import Base from '../../../layouts/Base.astro';
+import DownloadButton from '../../../components/DownloadButton.astro';
+import { farkle } from '../../../config';
+const appId = farkle.appStoreUrl.match(/id(\d+)/)?.[1];
+---
+<Base title="Join a party" theme="farkle" siteTitle={farkle.name} ogImage={farkle.ogImage} description={`You're invited to a ${farkle.name} game.`}>
+  <Fragment slot="head">
+    <meta name="robots" content="noindex" />
+    {appId && <meta name="apple-itunes-app" content={`app-id=${appId}`} />}
+  </Fragment>
+  <section class="party">
+    <img class="app-icon big" src={farkle.icon} alt={`${farkle.name} app icon`} width="96" height="96" />
+    <p class="kicker">Party invite</p>
+    <h1>Join my Farkle game</h1>
+    <div class="party-code" hidden>
+      <p class="fine">Room code</p>
+      <p class="code" aria-live="polite"></p>
+      <p><a class="btn ghost open-app" href="farkle://party/">Open in Farkle Ultimate</a></p>
+    </div>
+    <ol class="steps">
+      <li>Get {farkle.name} for iPhone. <span class="dl"><DownloadButton game={farkle} /></span></li>
+      <li>Open the game and choose <strong>Play with friends</strong>.</li>
+      <li class="enter">Enter the room code your friend sent you and tap <strong>Join room</strong>.</li>
+    </ol>
+  </section>
+</Base>
+
+<script>
+  // The code rides after '#', so it never reaches the server. Only the party alphabet gets through.
+  const code = decodeURIComponent(location.hash.slice(1)).toUpperCase().replace(/[^ABCDEFGHJKMNPQRSTUVWXYZ23456789]/g, '').slice(0, 8);
+  if (code.length >= 4) {
+    const box = document.querySelector<HTMLElement>('.party-code')!;
+    box.hidden = false;
+    box.querySelector('.code')!.textContent = code;
+    box.querySelector<HTMLAnchorElement>('.open-app')!.href = `farkle://party/${code}`;
+    document.querySelector('.enter')!.innerHTML = `Enter <strong>${code}</strong> under Room code and tap <strong>Join room</strong>.`;
+  }
+</script>
+
+<style>
+  .party { max-width: 34rem; margin: 2.5rem auto; text-align: center; }
+  .party .app-icon { display: block; margin: 0 auto 1rem; }
+  .party h1 { margin: .25rem 0 1.25rem; }
+  .party-code { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; margin-bottom: 1.5rem; }
+  .party-code .fine { margin: 0; }
+  .code { font-size: 2.75rem; font-weight: 800; letter-spacing: .2em; margin: .25rem 0 1rem; color: var(--accent); }
+  .steps { text-align: left; display: grid; gap: .9rem; padding-left: 1.4rem; }
+  .steps .dl { display: block; margin-top: .6rem; }
+</style>

@@ -27,6 +27,7 @@ const fullTitle = title === 'Home' ? siteTitle : `${title} | ${siteTitle}`;
     {ogImage && <meta property="og:image" content={new URL(ogImage, studio.siteUrl).href} />}
     <meta name="twitter:card" content="summary_large_image" />
     <title>{fullTitle}</title>
+    <slot name="head" />
   </head>
   <body class={`theme-${theme}`}>
     <a class="skip" href="#main">Skip to content</a>
