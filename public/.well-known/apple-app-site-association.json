@@ -1,0 +1,12 @@
+{
+  "applinks": {
+    "details": [
+      {
+        "appIDs": ["X8MZE5882D.com.swellgamestudios.farkleultimate"],
+        "components": [
+          { "/": "/farkle/party/*", "comment": "Farkle Ultimate party invites: open the game in the room" }
+        ]
+      }
+    ]
+  }
+}
